@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ian | Hearts2Hearts Unofficial Fansite</title>
+    
+    <!-- Google Fonts: Nunito (Bulat/Imut) & Caveat (Tulisan Tangan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        h2h: {
+                            light: '#e0f2fe', // sky-100
+                            main: '#38bdf8',  // sky-400
+                            dark: '#0284c7',  // sky-600
+                            navy: '#0f172a',  // slate-900
+                            pink: '#f472b6'   // accent pink
+                        }
+                    },
+                    boxShadow: {
+                        'solid': '6px 6px 0px 0px #0284c7',
+                        'solid-hover': '2px 2px 0px 0px #0284c7',
+                        'solid-pink': '6px 6px 0px 0px #f472b6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Polka dot background untuk kesan buku catatan/scrapbook */
+        body {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 2px, transparent 2px);
+            background-size: 30px 30px;
+            overflow-x: hidden;
+        }
+
+        /* Polaroid Image Style */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 50px 12px;
+            border: 2px solid #0f172a;
+            box-shadow: 8px 8px 0px #0284c7;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .polaroid:hover {
+            transform: translateY(-5px) rotate(0deg) !important;
+            box-shadow: 12px 12px 0px #f472b6;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 10px 0;
+            border-top: 3px solid #0284c7;
+            border-bottom: 3px solid #0284c7;
+            transform: rotate(-1deg);
+            margin: 20px -10px;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Floating Hearts Animation */
+        #hearts-container {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 100;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #38bdf8;
+            opacity: 0;
+            animation: flyUp 3s ease-in forwards;
+            text-shadow: 2px 2px 0 #0284c7;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(-20deg); opacity: 1; }
+            100% { transform: translateY(-20vh) scale(2) rotate(20deg); opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #e0f2fe; border-left: 2px solid #0284c7; }
+        ::-webkit-scrollbar-thumb { background: #38bdf8; border: 2px solid #0f172a; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-h2h-navy antialiased selection:bg-h2h-pink selection:text-white">
+
+    <!-- Floating Navbar Pill (Bukan full width glass) -->
+    <nav class="fixed w-full z-50 top-4 px-4 flex justify-center pointer-events-none">
+        <div class="bg-white border-3 border-h2h-navy shadow-solid rounded-full px-6 py-3 flex items-center gap-8 pointer-events-auto transition-all hover:shadow-solid-hover">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer font-black text-xl">
+                <i class="fa-solid fa-heart text-h2h-main"></i>
+                <span>IAN<span class="text-h2h-pink">H2H</span></span>
+            </div>
+
+            <!-- Links -->
+            <div class="hidden md:flex items-center gap-6 font-bold text-sm">
+                <a href="#beranda" class="hover:text-h2h-main hover:underline decoration-4 underline-offset-4">Beranda</a>
+                <a href="#tentang" class="hover:text-h2h-main hover:underline decoration-4 underline-offset-4">Profil</a>
+                <a href="#galeri" class="hover:text-h2h-main hover:underline decoration-4 underline-offset-4">Galeri</a>
+            </div>
+
+            <button onclick="spawnHearts()" class="bg-h2h-main text-white font-black px-4 py-2 rounded-full border-2 border-h2h-navy hover:bg-h2h-pink hover:-translate-y-1 transition-transform active:translate-y-0">
+                LUV! 💙
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Scrapbook Style) -->
+    <section id="beranda" class="pt-32 pb-16 min-h-screen flex items-center relative">
+        <div class="max-w-6xl mx-auto px-4 w-full">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12 relative">
+                
+                <!-- Dekotasi Doodle -->
+                <i class="fa-solid fa-star absolute top-0 left-10 text-4xl text-yellow-400 rotate-12"></i>
+                <i class="fa-solid fa-certificate absolute bottom-20 left-1/2 text-5xl text-h2h-pink -rotate-12 opacity-50"></i>
+
+                <!-- Teks Hero -->
+                <div class="text-center lg:text-left z-10 w-full lg:w-1/2">
+                    <div class="inline-block bg-white border-2 border-h2h-navy px-4 py-1 rounded-full font-bold text-h2h-main text-sm mb-4 transform -rotate-2">
+                        🌟 Welcome to Ian's Universe!
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black leading-tight mb-4">
+                        OUR <br>
+                        <span class="text-white text-shadow" style="-webkit-text-stroke: 2px #0f172a; text-shadow: 4px 4px 0 #38bdf8;">BLUE</span> 
+                        SUNSHINE
+                    </h1>
+                    <p class="font-hand text-3xl text-h2h-dark mb-8 transform -rotate-2">
+                        "Senyumnya lebih cerah dari langit siang hari!" ☀️
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#galeri" class="bg-h2h-navy text-white font-bold py-3 px-8 rounded-xl border-2 border-h2h-navy shadow-solid hover:shadow-solid-hover hover:translate-y-1 transition-all">
+                            Lihat Foto Ian
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Gambar Hero (Polaroid) -->
+                <div class="w-full lg:w-1/2 flex justify-center relative mt-10 lg:mt-0">
+                    <!-- Background Tape -->
+                    <div class="absolute -top-4 z-20 w-24 h-8 bg-white/50 backdrop-blur-sm border border-gray-200 rotate-3 shadow-sm"></div>
+                    
+                    <div class="polaroid transform rotate-3 w-[280px] md:w-[350px] relative z-10">
+                        <img src="https://i.pinimg.com/originals/3c/12/10/3c1210a3a57675227a5a6f935764c574.jpg" alt="Ian" class="w-full h-auto border-2 border-h2h-navy">
+                        <div class="absolute bottom-2 left-0 w-full text-center">
+                            <span class="font-hand text-2xl text-h2h-navy font-bold">Ian Hearts2Hearts💙</span>
+                        </div>
+                    </div>
+
+                    <!-- Stiker Dekotasi -->
+                    <div class="absolute -right-5 bottom-10 bg-h2h-pink text-white font-black p-3 rounded-full border-2 border-h2h-navy shadow-solid rotate-12 z-20">
+                        IT GIRL GEN 5!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-container shadow-lg">
+        <div class="marquee-content">
+            I 💙 IAN • HEARTS2HEARTS • CENTER • OUR BLUE STAR • STREAM LAGU H2H • I 💙 IAN • HEARTS2HEARTS • CENTER • OUR BLUE STAR • STREAM LAGU H2H • I 💙 IAN • HEARTS2HEARTS •
+        </div>
+    </div>
+
+    <!-- Profil/About Section (Card Style) -->
+    <section id="tentang" class="py-20">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16 relative">
+                <span class="font-hand text-h2h-pink text-3xl absolute -top-8 left-1/2 transform -translate-x-1/2 -rotate-6">kenalan yuk!</span>
+                <h2 class="text-4xl md:text-5xl font-black uppercase text-white" style="-webkit-text-stroke: 2px #0f172a; text-shadow: 4px 4px 0 #38bdf8;">Siapa Ian?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white border-4 border-h2h-navy p-6 rounded-2xl shadow-solid transform hover:-translate-y-2 transition-transform">
+                    <div class="text-4xl mb-4 text-yellow-400" style="-webkit-text-stroke: 1px #0f172a;"><i class="fa-solid fa-face-laugh-beam"></i></div>
+                    <h3 class="font-black text-xl mb-2">Mood Maker</h3>
+                    <p class="font-semibold text-gray-600">Selalu jadi sumber tawa di Hearts2Hearts. Energinya gak pernah habis, selalu bikin fans ikutan senyum!</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-h2h-main text-white border-4 border-h2h-navy p-6 rounded-2xl shadow-solid transform md:-translate-y-6 hover:-translate-y-8 transition-transform">
+                    <div class="text-4xl mb-4 text-white" style="-webkit-text-stroke: 1px #0f172a;"><i class="fa-solid fa-microphone-lines"></i></div>
+                    <h3 class="font-black text-xl mb-2">Center H2H</h3>
+                    <p class="font-semibold text-white/90">Auranya bersinar, Cocok banget dengan posisinya sebagai center didalam grup Hearts2Hearts.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white border-4 border-h2h-navy p-6 rounded-2xl shadow-solid transform hover:-translate-y-2 transition-transform">
+                    <div class="text-4xl mb-4 text-h2h-pink" style="-webkit-text-stroke: 1px #0f172a;"><i class="fa-solid fa-droplet"></i></div>
+                    <h3 class="font-black text-xl mb-2">Cewek Biru</h3>
+                    <p class="font-semibold text-gray-600">Warna representatifnya biru muda! Cocok banget sama sifatnya yang nenangin kayak langit cerah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri/Photocards -->
+    <section id="galeri" class="py-20 bg-h2h-main/10 border-y-4 border-h2h-navy relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-black uppercase mb-12 text-center text-white" style="-webkit-text-stroke: 2px #0f172a; text-shadow: 4px 4px 0 #0f172a;">Photocards</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Foto 1 -->
+                <div class="polaroid transform -rotate-2">
+                    <img src="https://th.bing.com/th/id/OIP.LckcHeKZ--SjIMVr38qyUQHaJ4?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Konser" class="w-full border-2 border-h2h-navy">
+                    <div class="absolute bottom-1 left-0 w-full text-center">
+                        <span class="font-hand text-xl font-bold">Era Debut! ✨</span>
+                    </div>
+                </div>
+                <!-- Foto 2 -->
+                <div class="polaroid transform rotate-3 md:mt-8">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.tn1lFLTxTe2jNnamg_ka4AHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Selfie" class="w-full border-2 border-h2h-navy">
+                    <div class="absolute bottom-1 left-0 w-full text-center">
+                        <span class="font-hand text-xl font-bold">Cantik bgt 😭</span>
+                    </div>
+                </div>
+                <!-- Foto 3 -->
+                <div class="polaroid transform -rotate-1">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.-CJj4KzN1JgpnhHuBJBbuwHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="MV Shoot" class="w-full border-2 border-h2h-navy">
+                    <div class="absolute bottom-1 left-0 w-full text-center">
+                        <span class="font-hand text-xl font-bold">Syuting MV 🎬</span>
+                    </div>
+                </div>
+                <!-- Foto 4 -->
+                <div class="polaroid transform rotate-4 md:mt-12">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.QE1m8VaEddZb5zQdFf_PvAHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fansign" class="w-full border-2 border-h2h-navy">
+                    <div class="absolute bottom-1 left-0 w-full text-center">
+                        <span class="font-hand text-xl font-bold">Paling ramah 💙</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support CTA -->
+    <section class="py-24 text-center px-4 relative">
+        <h2 class="font-hand text-5xl text-h2h-navy font-bold mb-4">Ayo penuhin layar sama warna biru!</h2>
+        <p class="font-bold text-gray-500 mb-8 max-w-md mx-auto">Klik tombol di bawah terus-terusan buat buktiin seberapa besar cinta kamu buat Ian!</p>
+        
+        <button onclick="spawnMassiveHearts()" class="bg-h2h-main text-white text-2xl font-black px-12 py-6 rounded-full border-4 border-h2h-navy shadow-[8px_8px_0px_#0f172a] hover:bg-h2h-pink hover:translate-y-2 hover:shadow-[0px_0px_0px_#0f172a] transition-all active:scale-95">
+            <i class="fa-solid fa-heart fa-beat"></i> SPAM CINTA BUAT IAN!
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-h2h-navy text-white py-12 border-t-8 border-h2h-main">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h3 class="font-black text-3xl mb-4">HEARTS<span class="text-h2h-main">2</span>HEARTS</h3>
+            <p class="font-bold text-gray-400 mb-6">Made with 💙 by fans, for Ian.</p>
+            
+            <div class="flex justify-center gap-4 mb-8">
+                <a href="#" class="w-12 h-12 bg-white text-h2h-navy rounded-full flex items-center justify-center text-xl hover:bg-h2h-main hover:text-white transition-colors border-2 border-transparent hover:border-white font-black"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="w-12 h-12 bg-white text-h2h-navy rounded-full flex items-center justify-center text-xl hover:bg-h2h-main hover:text-white transition-colors border-2 border-transparent hover:border-white font-black"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-12 h-12 bg-white text-h2h-navy rounded-full flex items-center justify-center text-xl hover:bg-h2h-main hover:text-white transition-colors border-2 border-transparent hover:border-white font-black"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            
+            <p class="text-xs font-bold text-gray-500">Bukan web official agensi. Cuma buat seru-seruan bucin Ian!</p>
+        </div>
+    </footer>
+
+    <!-- Container for floating hearts -->
+    <div id="hearts-container"></div>
+
+    <script>
+        // Fungsi untuk membuat hati berterbangan
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('i');
+            heart.classList.add('fa-solid', 'fa-heart', 'floating-heart');
+            
+            const leftPosition = Math.random() * 100; 
+            const size = Math.random() * 2 + 1; 
+            
+            const colors = ['#e0f2fe', '#bae6fd', '#38bdf8', '#0284c7', '#f472b6']; // Tambah sedikit pink
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            heart.style.left = `${leftPosition}vw`;
+            heart.style.fontSize = `${size}rem`;
+            heart.style.color = randomColor;
+            
+            const duration = Math.random() * 2 + 2;
+            heart.style.animationDuration = `${duration}s`;
+
+            container.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        // Fungsi klik normal
+        function spawnHearts() {
+            for(let i=0; i<8; i++) {
+                setTimeout(createHeart, i * 150);
+            }
+        }
+
+        // Fungsi klik spam CTA
+        function spawnMassiveHearts() {
+            for(let i=0; i<40; i++) {
+                setTimeout(createHeart, Math.random() * 800);
+            }
+            
+            // Tambahkan getaran pada tombol jika browser mendukung
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+    </script>
+</body>
+</html>
